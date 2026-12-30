@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>FlipPlay — Jelajahi Media</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- ==================== HEADER ==================== -->
+
+    <header class="topbar">
+
+        <a class="brand" href="#" data-view="catalog">
+            <span class="brand-mark">▶</span>
+            FlipPlay
+        </a>
+
+        <nav>
+            <a href="#" data-view="catalog">
+                Katalog
+            </a>
+
+            <a
+                href="#"
+                id="loans-nav"
+                class="hidden"
+                data-view="loans"
+            >
+                Pinjaman Saya
+            </a>
+
+            <a
+                href="#"
+                id="studio-nav"
+                class="hidden"
+                data-view="studio"
+            >
+                Creator Studio
+            </a>
+        </nav>
+
+        <div class="account">
+
+            <span id="account-label">
+                Belum login
+            </span>
+
+            <button
+                id="logout-btn"
+                class="button secondary hidden"
+            >
+                Logout
+            </button>
+
+            <button
+                id="login-nav"
+                class="button"
+                data-view="auth"
+            >
+                Login / Daftar
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+
+    <main>
+
+        <!-- HERO SECTION -->
+
+        <section class="hero">
+
+            <p class="eyebrow">
+                YOUR NEXT FAVORITE STORY
+            </p>
+
+            <h1>
+                Temukan cerita<br>
+                <span>yang kamu suka.</span>
+            </h1>
+
+            <p>
+                Jelajahi anime, drama, manga, dan light novel
+                dalam satu tempat.
+            </p>
+
+        </section>
+
+
+        <!-- NOTICE -->
+
+        <div
+            id="notice"
+            role="status"
+            class="notice hidden"
+        ></div>
+
+
+        <!-- ==================== CATALOG ==================== -->
+
+        <section id="catalog-view" class="view">
+
+            <div class="section-head">
+
+                <div>
+                    <p class="eyebrow">
+                        EXPLORE
+                    </p>
+
+                    <h2>
+                        Katalog FlipPlay
+                    </h2>
+                </div>
+
+                <div class="filters">
+
+                    <input
+                        id="search"
+                        placeholder="Cari judul..."
+                        aria-label="Cari judul"
+                    >
+
+                    <select id="type-filter">
+                        <option value="">
+                            Semua tipe
+                        </option>
+
+                        <option value="anime">
+                            Anime
+                        </option>
+
+                        <option value="drama">
+                            Drama
+                        </option>
+
+                        <option value="manga">
+                            Manga
+                        </option>
+
+                        <option value="light_novel">
+                            Light Novel
+                        </option>
+                    </select>
+
+                    <button
+                        id="search-btn"
+                        class="button"
+                    >
+                        Cari
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div
+                id="catalog-status"
+                class="status"
+            >
+                Memuat katalog...
+            </div>
+
+            <div
+                id="catalog-grid"
+                class="media-grid"
+            ></div>
+
+            <div
+                id="pagination"
+                class="pagination"
+            ></div>
+
+        </section>
+
+
+        <!-- ==================== AUTH ==================== -->
+
+        <section
+            id="auth-view"
+            class="view hidden"
+        >
+
+            <div class="auth-card">
+
+                <p class="eyebrow">
+                    WELCOME TO FLIPPLAY
+                </p>
+
+                <h2 id="auth-title">
+                    Masuk akun
+                </h2>
+
+                <div class="auth-tabs">
+
+                    <button
+                        id="show-login"
+                        class="active"
+                    >
+                        Login
+                    </button>
+
+                    <button id="show-register">
+                        Register
+                    </button>
+
+                </div>
+
+                <form id="auth-form">
+
+                    <label
+                        id="name-wrap"
+                        class="hidden"
+                    >
+                        Nama
+
+                        <input
+                            name="name"
+                            minlength="2"
+                            maxlength="100"
+                        >
+                    </label>
+
+                    <label>
+                        Email
+
+                        <input
+                            name="email"
+                            type="email"
+                            required
+                        >
+                    </label>
+
+                    <label>
+                        Password
+
+                        <input
+                            name="password"
+                            type="password"
+                            minlength="8"
+                            required
+                        >
+                    </label>
+
+                    <label
+                        id="role-wrap"
+                        class="hidden"
+                    >
+                        Daftar sebagai
+
+                        <select name="role">
+
+                            <option value="user">
+                                User
+                            </option>
+
+                            <option value="creator">
+                                Creator
+                            </option>
+
+                        </select>
+                    </label>
+
+                    <button
+                        id="auth-submit"
+                        class="button wide"
+                        type="submit"
+                    >
+                        Login
+                    </button>
+
+                </form>
+
+                <p class="hint">
+                    Creator Studio hanya tersedia
+                    untuk akun creator.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================== LOANS ==================== -->
+
+        <section
+            id="loans-view"
+            class="view hidden"
+        >
+
+            <div class="section-head">
+
+                <div>
+
+                    <p class="eyebrow">
+                        MY LOANS
+                    </p>
+
+                    <h2>
+                        Pinjaman Saya
+                    </h2>
+
+                    <p>
+                        Media yang sedang kamu pinjam.
+                        Klik kembalikan setelah selesai.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div
+                id="loans-status"
+                class="status"
+            >
+                Memuat pinjaman...
+            </div>
+
+            <div
+                id="loans-grid"
+                class="media-grid"
+            ></div>
+
+        </section>
+
+
+        <!-- ==================== CREATOR STUDIO ==================== -->
+
+        <section
+            id="studio-view"
+            class="view hidden"
+        >
+
+            <div class="section-head">
+
+                <div>
+
+                    <p class="eyebrow">
+                        YOUR SPACE
+                    </p>
+
+                    <h2>
+                        Creator Studio
+                    </h2>
+
+                    <p>
+                        Kelola konten dan cover
+                        yang kamu publikasikan.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- STUDIO LAYOUT -->
+
+            <div class="studio-layout">
+
+
+                <!-- MEDIA FORM -->
+
+                <form
+                    id="media-form"
+                    class="form-card"
+                >
+
+                    <h3 id="form-title">
+                        Tambah konten
+                    </h3>
+
+                    <input
+                        type="hidden"
+                        name="media_id"
+                    >
+
+
+                    <!-- TITLE -->
+
+                    <label>
+                        Judul
+
+                        <input
+                            name="title"
+                            required
+                            maxlength="255"
+                        >
+                    </label>
+
+
+                    <!-- TYPE -->
+
+                    <label>
+                        Tipe
+
+                        <select
+                            name="type"
+                            required
+                        >
+                            <option value="">
+                                Pilih tipe
+                            </option>
+
+                            <option value="anime">
+                                Anime
+                            </option>
+
+                            <option value="drama">
+                                Drama
+                            </option>
+
+                            <option value="manga">
+                                Manga
+                            </option>
+
+                            <option value="light_novel">
+                                Light Novel
+                            </option>
+                        </select>
+                    </label>
+
+
+                    <!-- GENRE -->
+
+                    <label>
+                        Genre
+
+                        <input
+                            name="genre"
+                            required
+                        >
+                    </label>
+
+
+                    <!-- RELEASE YEAR -->
+
+                    <label>
+                        Tahun rilis
+
+                        <input
+                            name="release_year"
+                            type="number"
+                            min="1900"
+                            max="2100"
+                            required
+                        >
+                    </label>
+
+
+                    <!-- RATING -->
+
+                    <label>
+                        Rating (0–10)
+
+                        <input
+                            name="rating"
+                            type="number"
+                            min="0"
+                            max="10"
+                            step="0.1"
+                        >
+                    </label>
+
+
+                    <!-- CREATOR -->
+
+                    <label>
+                        Creator / studio
+
+                        <input name="creator">
+                    </label>
+
+
+                    <!-- EPISODES -->
+
+                    <label>
+                        Episode
+
+                        <input
+                            name="episodes"
+                            type="number"
+                            min="0"
+                        >
+                    </label>
+
+
+                    <!-- CHAPTERS -->
+
+                    <label>
+                        Chapter
+
+                        <input
+                            name="chapters"
+                            type="number"
+                            min="0"
+                        >
+                    </label>
+
+
+                    <!-- SYNOPSIS -->
+
+                    <label>
+                        Sinopsis
+
+                        <textarea
+                            name="synopsis"
+                            rows="4"
+                        ></textarea>
+                    </label>
+
+
+                    <!-- COVER -->
+
+                    <label>
+                        Cover (JPG, PNG, WEBP; maks. 2 MB)
+
+                        <input
+                            name="cover"
+                            type="file"
+                            accept="image/jpeg,image/png,image/webp"
+                        >
+                    </label>
+
+
+                    <!-- AVAILABILITY -->
+
+                    <label class="check">
+
+                        <input
+                            name="is_available"
+                            type="checkbox"
+                            checked
+                        >
+
+                        Tersedia
+
+                    </label>
+
+
+                    <!-- FORM ACTIONS -->
+
+                    <div class="form-actions">
+
+                        <button
+                            id="save-media"
+                            class="button"
+                            type="submit"
+                        >
+                            Simpan konten
+                        </button>
+
+                        <button
+                            id="cancel-edit"
+                            class="button secondary hidden"
+                            type="button"
+                        >
+                            Batal edit
+                        </button>
+
+                    </div>
+
+
+                    <!-- FORM STATUS -->
+
+                    <p
+                        id="form-status"
+                        class="status"
+                    ></p>
+
+                    <div
+                        id="field-errors"
+                        class="field-errors"
+                    ></div>
+
+                </form>
+
+
+                <!-- MY CONTENT -->
+
+                <div>
+
+                    <h3>
+                        Konten saya
+                    </h3>
+
+                    <div
+                        id="studio-status"
+                        class="status"
+                    >
+                        Memuat konten...
+                    </div>
+
+                    <div
+                        id="studio-grid"
+                        class="media-grid studio-grid"
+                    ></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ==================== FOOTER ==================== -->
+
+    <footer>
+        FlipPlay · Modul 6 Integrasi Frontend & REST API
+    </footer>
+
+
+    <!-- ==================== SCRIPTS ==================== -->
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+
+</body>
+
+</html>
+
