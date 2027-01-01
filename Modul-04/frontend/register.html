@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FlipPlay — Daftar</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark">▶</span> FlipPlay</a>
+    <nav>
+      <a href="index.html">Katalog</a>
+      <a href="loans.html" id="loans-nav" class="hidden">Pinjaman Saya</a>
+      <a href="studio.html" id="studio-nav" class="hidden">Creator Studio</a>
+    </nav>
+    <div class="account">
+      <span id="account-label">Belum login</span>
+      <button id="logout-btn" class="button secondary hidden">Logout</button>
+      <a id="login-nav" class="button" href="login.html">Login</a>
+      <a id="register-nav" class="button secondary" href="register.html">Daftar</a>
+    </div>
+  </header>
+
+  <main>
+    <div id="notice" role="status" class="notice hidden"></div>
+    <div class="auth-card">
+      <h2>Buat akun FlipPlay</h2>
+      <form id="register-form">
+        <label>Nama<input name="name" required maxlength="255"></label>
+        <label>Email<input name="email" type="email" required></label>
+        <label>Password (minimal 8 karakter)<input name="password" type="password" minlength="8" required></label>
+        <label>Daftar sebagai
+          <select name="role">
+            <option value="user">User</option>
+            <option value="creator">Creator</option>
+          </select>
+        </label>
+        <div id="field-errors" class="field-errors"></div>
+        <button class="button wide" type="submit">Register</button>
+      </form>
+      <p class="hint">Sudah punya akun? <a href="login.html">Login</a>.</p>
+    </div>
+  </main>
+  <footer>FlipPlay · Modul 6 Integrasi Frontend &amp; REST API</footer>
+
+  <script src="config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/register.js"></script>
+</body>
+</html>

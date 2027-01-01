@@ -5,7 +5,7 @@ FlipPlay adalah aplikasi katalog anime, drama, manga, dan light novel. Siapa pun
 
 ## Teknologi yang Digunakan
 - Laravel 12 (REST API), PHP 8.4.1 atau lebih baru
-- SQLite (bawaan `.env.example`) atau MySQL
+- MySQL
 - JWT (`tymon/jwt-auth`), role `user` dan `creator`
 - HTML, CSS, JavaScript murni, Fetch API, dan `FormData`
 
@@ -23,15 +23,7 @@ FlipPlay adalah aplikasi katalog anime, drama, manga, dan light novel. Siapa pun
    ```bash
    cp .env.example .env
    ```
-4. Jika memakai MySQL, buat database `fliplay`, lalu ubah `.env`:
-   ```env
-   DB_CONNECTION=mysql
-   DB_HOST=127.0.0.1
-   DB_PORT=3306
-   DB_DATABASE=fliplay
-   DB_USERNAME=root
-   DB_PASSWORD=
-   ```
+4. Nyalakan MySQL (misalnya lewat XAMPP), buat database `fliplay`, lalu sesuaikan `DB_USERNAME` dan `DB_PASSWORD` di `.env`.
 5. Siapkan key, database, dan storage:
    ```bash
    php artisan key:generate
@@ -49,22 +41,26 @@ php artisan serve --host 127.0.0.1 --port 8000
 API tersedia di `http://127.0.0.1:8000/api`.
 
 ### Frontend
-1. Base URL API diatur di `frontend/config.js` (contoh: `frontend/config.js.example`):
-   ```js
-   window.FLIPPLAY_API_BASE_URL = 'http://127.0.0.1:8000/api';
-   ```
-2. Buka terminal kedua, lalu jalankan:
+1. Alamat API hanya diatur di `frontend/config.js` (contoh: `frontend/config.js.example`).
+2. Buka folder `frontend` di VS Code, klik kanan `index.html`, pilih **Open with Live Server** (`http://127.0.0.1:5500`).
+3. Alternatif tanpa Live Server:
    ```bash
    cd frontend
    python -m http.server 5173
    ```
-3. Buka `http://127.0.0.1:5173`.
 
-Origin frontend harus terdaftar di `.env` backend:
-```env
-CORS_ALLOWED_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
-```
-Setelah mengubah `.env`, jalankan `php artisan config:clear`.
+Origin frontend harus terdaftar di `CORS_ALLOWED_ORIGINS` pada `.env`. Setelah mengubahnya, jalankan `php artisan config:clear` lalu restart server.
+
+## Halaman Frontend
+| Halaman | Akses | Isi |
+|---|---|---|
+| `index.html` | Semua | Katalog (tombol Pinjam untuk `user`) |
+| `register.html` | Semua | Registrasi |
+| `login.html` | Semua | Login |
+| `loans.html` | `user` | Pinjaman Saya |
+| `studio.html` | `creator` | Creator Studio |
+
+Tanpa login atau dengan role yang salah, `loans.html` dan `studio.html` dialihkan ke `login.html`.
 
 ## Akun Demo
 Dibuat oleh `php artisan migrate --seed`. Hanya untuk demo lokal.
@@ -81,38 +77,37 @@ Dibuat oleh `php artisan migrate --seed`. Hanya untuk demo lokal.
 | `config/` | Konfigurasi, termasuk CORS |
 | `database/` | Migration, factory, dan seeder |
 | `routes/` | Daftar route (`api.php`) |
-| `frontend/` | Halaman HTML, CSS, dan JavaScript |
+| `frontend/` | Halaman HTML, `styles.css`, `config.js` |
+| `frontend/js/` | Logika per halaman; `api.js` dan `ui.js` dipakai bersama |
 | `docs/` | Dokumentasi endpoint |
 | `postman/` | Postman Collection dan file uji upload |
 | `tests/` | Pengujian backend |
 
 ## Dokumentasi Endpoint API
-Base URL: `http://127.0.0.1:8000/api`. Endpoint dengan Auth "Ya" memerlukan header `Authorization: Bearer <token>`.
+Versi lengkap ada di `docs/API_ENDPOINTS.md`.
 
 | Method | Endpoint | Auth | Role | Deskripsi |
 |---|---|---|---|---|
-| POST | `/register` | Tidak | Semua | Registrasi akun |
-| POST | `/login` | Tidak | Semua | Login dan menerima token JWT |
-| GET | `/media` | Tidak | Semua | Katalog (search, type, pagination) |
-| GET | `/media/{id}` | Tidak | Semua | Detail media |
-| GET | `/me` | Ya | user, creator | Profil akun aktif |
-| POST | `/logout` | Ya | user, creator | Mengakhiri sesi |
-| POST | `/refresh` | Ya | user, creator | Menukar token baru |
-| GET | `/users` | Ya | user, creator | Daftar pengguna |
-| GET | `/users/{id}` | Ya | user, creator | Detail pengguna |
-| GET | `/users/{id}/collection` | Ya | Pemilik | Lihat koleksi |
-| POST | `/users/{id}/collection` | Ya | Pemilik | Tambah ke koleksi |
-| DELETE | `/users/{id}/collection/{media}` | Ya | Pemilik | Hapus dari koleksi |
-| GET | `/loans` | Ya | user | Daftar pinjaman aktif |
-| POST | `/media/{id}/borrow` | Ya | user | Pinjam media |
-| POST | `/loans/{id}/return` | Ya | user (pemilik) | Kembalikan media |
-| GET | `/studio/media` | Ya | creator | Daftar konten sendiri |
-| POST | `/studio/media` | Ya | creator | Tambah konten dan cover |
-| GET | `/studio/media/{id}` | Ya | creator (pemilik) | Detail konten sendiri |
-| PUT, PATCH | `/studio/media/{id}` | Ya | creator (pemilik) | Ubah konten |
-| DELETE | `/studio/media/{id}` | Ya | creator (pemilik) | Hapus konten |
-
-Untuk mengganti cover, kirim `POST /studio/media/{id}` sebagai `multipart/form-data` dengan field `_method=PATCH`.
+| POST | `/api/register` | Tidak | Semua | Registrasi akun (`user` atau `creator`) |
+| POST | `/api/login` | Tidak | Semua | Login, mengembalikan token JWT |
+| GET | `/api/media` | Tidak | Semua | Katalog (`search`, `type`, `page`) |
+| GET | `/api/media/{id}` | Tidak | Semua | Detail media |
+| GET | `/api/me` | Ya (Bearer) | user, creator | Profil akun aktif |
+| POST | `/api/logout` | Ya (Bearer) | user, creator | Mengakhiri sesi |
+| POST | `/api/refresh` | Ya (Bearer) | user, creator | Menerbitkan token baru |
+| GET | `/api/users` | Ya (Bearer) | user, creator | Daftar pengguna |
+| GET | `/api/users/{id}` | Ya (Bearer) | user, creator | Detail pengguna |
+| GET | `/api/users/{id}/collection` | Ya (Bearer) | Pemilik koleksi | Lihat koleksi |
+| POST | `/api/users/{id}/collection` | Ya (Bearer) | Pemilik koleksi | Tambah ke koleksi |
+| DELETE | `/api/users/{id}/collection/{media}` | Ya (Bearer) | Pemilik koleksi | Hapus dari koleksi |
+| GET | `/api/loans` | Ya (Bearer) | user | Daftar pinjaman aktif |
+| POST | `/api/media/{id}/borrow` | Ya (Bearer) | user | Pinjam media |
+| POST | `/api/loans/{id}/return` | Ya (Bearer) | user (peminjam) | Kembalikan media |
+| GET | `/api/studio/media` | Ya (Bearer) | creator | Daftar konten sendiri |
+| POST | `/api/studio/media` | Ya (Bearer) | creator | Tambah konten dan cover |
+| GET | `/api/studio/media/{id}` | Ya (Bearer) | creator (pemilik) | Detail konten sendiri |
+| PUT, PATCH | `/api/studio/media/{id}` | Ya (Bearer) | creator (pemilik) | Ubah konten |
+| DELETE | `/api/studio/media/{id}` | Ya (Bearer) | creator (pemilik) | Hapus konten |
 
 ## Postman Collection
 Impor `postman/FlipPlay-Modul5.postman_collection.json` ke Postman. Collection ini juga berisi request peminjaman Modul 6.

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FlipPlay — Creator Studio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark">▶</span> FlipPlay</a>
+    <nav>
+      <a href="index.html">Katalog</a>
+      <a href="loans.html" id="loans-nav" class="hidden">Pinjaman Saya</a>
+      <a href="studio.html" id="studio-nav" class="hidden">Creator Studio</a>
+    </nav>
+    <div class="account">
+      <span id="account-label">Belum login</span>
+      <button id="logout-btn" class="button secondary hidden">Logout</button>
+      <a id="login-nav" class="button" href="login.html">Login</a>
+      <a id="register-nav" class="button secondary" href="register.html">Daftar</a>
+    </div>
+  </header>
+
+  <main>
+    <div id="notice" role="status" class="notice hidden"></div>
+    <div class="section-head">
+      <div><p class="eyebrow">YOUR SPACE</p><h2>Creator Studio</h2></div>
+    </div>
+    <div class="studio-layout">
+      <form id="media-form" class="form-card">
+        <h3 id="form-title">Tambah konten</h3>
+        <label>Judul<input name="title" required maxlength="255"></label>
+        <label>Tipe
+          <select name="type" required>
+            <option value="">Pilih tipe</option>
+            <option value="anime">Anime</option>
+            <option value="drama">Drama</option>
+            <option value="manga">Manga</option>
+            <option value="light_novel">Light Novel</option>
+          </select>
+        </label>
+        <label>Genre<input name="genre" required></label>
+        <label>Tahun rilis<input name="release_year" type="number" min="1900" max="2100" required></label>
+        <label>Rating (0–10)<input name="rating" type="number" min="0" max="10" step="0.1"></label>
+        <label>Creator / studio<input name="creator"></label>
+        <label>Episode<input name="episodes" type="number" min="1"></label>
+        <label>Chapter<input name="chapters" type="number" min="1"></label>
+        <label>Sinopsis<textarea name="synopsis" rows="4"></textarea></label>
+        <label>Cover (JPG, PNG, WEBP; maks. 2 MB)<input name="cover" type="file" accept="image/jpeg,image/png,image/webp"></label>
+        <label class="check"><input name="is_available" type="checkbox" checked> Tersedia</label>
+        <div class="form-actions">
+          <button id="save-media" class="button" type="submit">Simpan konten</button>
+          <button id="cancel-edit" class="button secondary hidden" type="button">Batal edit</button>
+        </div>
+        <p id="form-status" class="status"></p>
+        <div id="field-errors" class="field-errors"></div>
+      </form>
+      <div>
+        <h3>Konten saya</h3>
+        <div id="studio-status" class="status">Memuat konten...</div>
+        <div id="studio-grid" class="media-grid studio-grid"></div>
+      </div>
+    </div>
+  </main>
+  <footer>FlipPlay · Modul 6 Integrasi Frontend &amp; REST API</footer>
+
+  <script src="config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/studio.js"></script>
+</body>
+</html>

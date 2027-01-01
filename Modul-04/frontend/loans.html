@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FlipPlay — Pinjaman Saya</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark">▶</span> FlipPlay</a>
+    <nav>
+      <a href="index.html">Katalog</a>
+      <a href="loans.html" id="loans-nav" class="hidden">Pinjaman Saya</a>
+      <a href="studio.html" id="studio-nav" class="hidden">Creator Studio</a>
+    </nav>
+    <div class="account">
+      <span id="account-label">Belum login</span>
+      <button id="logout-btn" class="button secondary hidden">Logout</button>
+      <a id="login-nav" class="button" href="login.html">Login</a>
+      <a id="register-nav" class="button secondary" href="register.html">Daftar</a>
+    </div>
+  </header>
+
+  <main>
+    <div id="notice" role="status" class="notice hidden"></div>
+    <div class="section-head">
+      <div><p class="eyebrow">MY LOANS</p><h2>Pinjaman Saya</h2></div>
+    </div>
+    <div id="loans-status" class="status">Memuat pinjaman...</div>
+    <div id="loans-grid" class="media-grid"></div>
+  </main>
+  <footer>FlipPlay · Modul 6 Integrasi Frontend &amp; REST API</footer>
+
+  <script src="config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/loans.js"></script>
+</body>
+</html>
