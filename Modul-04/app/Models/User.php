@@ -80,8 +80,14 @@ class User extends Authenticatable implements JWTSubject
     }
 
     /** Konten yang dibuat creator lewat Creator Studio (one-to-many). */
+        /** Konten yang dibuat creator lewat Creator Studio (one-to-many). */
     public function createdMedia(): HasMany
     {
         return $this->hasMany(Media::class, 'created_by');
+    }
+
+    public function checkIns(): HasMany
+    {
+        return $this->hasMany(CheckIn::class);
     }
 }

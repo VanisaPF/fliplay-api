@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CheckInController;
 use App\Http\Controllers\MediaController;
 use App\Http\Controllers\LoanController;
 use App\Http\Controllers\StudioMediaController;
@@ -37,11 +38,15 @@ Route::middleware('auth:api')->group(function () {
     Route::post('/users/{user}/collection', [UserController::class, 'addToCollection']);
     Route::delete('/users/{user}/collection/{media}', [UserController::class, 'removeFromCollection']);
 
-    Route::prefix('studio')
+        Route::prefix('studio')
         ->middleware('role:creator')
         ->group(function () {
             Route::apiResource('media', StudioMediaController::class)
                 ->names('studio.media')
                 ->parameters(['media' => 'media']);
         });
+
+    // Daily check-in & streak
+    Route::post('/check-ins', [CheckInController::class, 'store']);
+    Route::get('/check-ins/status', [CheckInController::class, 'status']);
 });
